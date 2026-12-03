@@ -1,0 +1,82 @@
+-- โครงสร้าง UI พื้นฐานสำหรับรันบน Roblox (Arceus X Neo)
+-- ชื่อสคริปต์: Speakerman Tower Defense
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ลบ UI เก่าหากรันซ้ำ
+if playerGui:FindFirstChild("SpeakermanTD_UI") then
+	playerGui.SpeakermanTD_UI:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SpeakermanTD_UI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = playerGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 340, 0, 260)
+MainFrame.Position = UDim2.new(0.5, -170, 0.5, -130)
+MainFrame.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 10)
+UICorner.Parent = MainFrame
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -20, 0, 40)
+Title.Position = UDim2.new(0, 10, 0, 5)
+Title.BackgroundTransparency = 1
+Title.Text = "Speakerman Tower Defense"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 18
+Title.Font = Enum.Font.GothamBold
+Title.Parent = MainFrame
+
+local Units = {
+	"Engineer Cameraman",
+	"Spider TV",
+	"Green Laser Cameraman",
+	"Upgraded Titan TV Man",
+	"Chef TV Man",
+	"Upgraded Titan Cameraman"
+}
+
+local Scroll = Instance.new("ScrollingFrame")
+Scroll.Size = UDim2.new(1, -20, 1, -60)
+Scroll.Position = UDim2.new(0, 10, 0, 50)
+Scroll.BackgroundColor3 = Color3.fromRGB(34, 34, 40)
+Scroll.BorderSizePixel = 0
+Scroll.ScrollBarThickness = 4
+Scroll.Parent = MainFrame
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Padding = UDim.new(0, 6)
+UIListLayout.Parent = Scroll
+
+for _, unitName in ipairs(Units) do
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, -10, 0, 34)
+	btn.BackgroundColor3 = Color3.fromRGB(50, 50, 60)
+	btn.Text = unitName
+	btn.TextColor3 = Color3.fromRGB(240, 240, 240)
+	btn.TextSize = 14
+	btn.Font = Enum.Font.GothamSemibold
+	btn.Parent = Scroll
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 6)
+	corner.Parent = btn
+
+	btn.MouseButton1Click:Connect(function()
+		warn("[Speakerman Tower Defense] เลือกยูนิต:", unitName)
+		-- หมายเหตุ: การเสกยูนิตได้จริง
+	end)
+end
